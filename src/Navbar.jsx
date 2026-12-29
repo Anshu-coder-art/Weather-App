@@ -11,12 +11,12 @@ export default function Navbar({ updateInfo }) {
   const API_URL = import.meta.env.VITE_API_URL;
   const API_KEY = import.meta.env.VITE_API_KEY;
 
-  let getWeatherInfo = async () => {
-    let res = await fetch(
+  const getWeatherInfo = async () => {
+    const res = await fetch(
       `${API_URL}?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`,
     );
 
-    let resJSON = await res.json();
+    const resJSON = await res.json();
 
     if (!res.ok) {
       throw new Error(resJSON.message || "City not found");
@@ -33,15 +33,11 @@ export default function Navbar({ updateInfo }) {
     };
   };
 
-  let handleChange = (event) => {
-    setCity(event.target.value);
-  };
-
-  let handleSubmit = async (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     try {
-      let newInfo = await getWeatherInfo();
+      const newInfo = await getWeatherInfo();
       updateInfo(newInfo);
       setCity("");
       setOpen(false);
@@ -51,7 +47,7 @@ export default function Navbar({ updateInfo }) {
   };
 
   return (
-    <div className="navbar">
+    <nav className="navbar">
       <div className="first">Weather App</div>
 
       <div className="second">
@@ -63,21 +59,24 @@ export default function Navbar({ updateInfo }) {
                 size="small"
                 value={city}
                 placeholder="Search city..."
-                onChange={handleChange}
+                onChange={(e) => setCity(e.target.value)}
                 autoFocus={open}
               />
 
-              <Button variant="contained" type="submit">
+              <Button className="btn" variant="contained" type="submit">
                 Search
               </Button>
             </form>
           </Box>
 
-          <IconButton onClick={() => setOpen(!open)}>
+          <IconButton
+            aria-label="Toggle city search"
+            onClick={() => setOpen(!open)}
+          >
             <SearchIcon />
           </IconButton>
         </Box>
       </div>
-    </div>
+    </nav>
   );
 }

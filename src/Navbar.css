@@ -1,36 +1,52 @@
 .navbar {
+  width: 100%;
+  min-height: 70px;
+  padding: 10px 30px;
+  box-sizing: border-box;
   display: flex;
-  justify-content: space-between;
-  margin: 10px;
-  min-height: 3rem;
-  border: 2px solid #0f172a;
-  font-size: 1.3rem;
-  border-radius: 13px;
   align-items: center;
-  padding: 0 20px;
+  justify-content: space-between;
+  border: 2px solid #0f172a;
+  position: relative;
+  z-index: 10;
+  border-radius: 13px;
 }
-.MuiCollapse-root {
-  will-change: width;
+
+.first {
+  font-size: 25px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.second {
+  display: flex;
+  align-items: center;
 }
 
 .search-wrapper {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
+  position: relative;
 }
 
 .search-container {
-  display: flex;
-  align-items: center;
+  position: absolute;
+  right: 48px;
+  top: 50%;
+
+  transform: translate(20px, -50%);
   opacity: 0;
   visibility: hidden;
-  transform: translateX(30px);
-  transition:
-    transform 0.3s ease,
-    opacity 0.2s ease,
-    visibility 0.3s;
   pointer-events: none;
+
+  transition: all 0.3s ease;
+}
+
+.search-container.show {
+  transform: translate(0, -50%);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .search-container form {
@@ -40,9 +56,67 @@
   white-space: nowrap;
 }
 
-.search-container.show {
-  opacity: 1;
-  visibility: visible;
-  transform: translateX(0);
-  pointer-events: auto;
+.search-container .MuiTextField-root {
+  width: 220px;
+  background: white;
+  border-radius: 5px;
+}
+.btn {
+  min-height: 39px;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 10px 4%;
+  }
+
+  .first {
+    font-size: 22px;
+  }
+
+  .search-container .MuiTextField-root {
+    width: 190px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .navbar {
+    min-height: 60px;
+    padding: 10px 4%;
+  }
+
+  .first {
+    font-size: 19px;
+  }
+
+  .search-container {
+    right: 42px;
+  }
+
+  .search-container form {
+    gap: 6px;
+  }
+
+  .search-container .MuiTextField-root {
+    width: min(48vw, 170px);
+  }
+
+  .search-container .MuiButton-root {
+    min-width: 60px;
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+}
+
+/* Very small mobile screens */
+@media (max-width: 350px) {
+  .first {
+    font-size: 16px;
+  }
+
+  .search-container .MuiTextField-root {
+    width: 125px;
+  }
 }
